@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbearia Top</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container header-container">
+    <h1 class="logo">Barbearia Top</h1>
+    <nav>
+      <ul>
+        <li><a href="#" class="active" data-target="hero">Home</a></li>
+        <li><a href="#" data-target="services">Serviços</a></li>
+        <li><a href="#" data-target="team">Equipe</a></li>
+        <li><a href="#" data-target="gallery">Galeria</a></li>
+        <li><a href="#" data-target="promotions">Promoções</a></li>
+        <li><a href="#" data-target="booking">Agendar</a></li>
+        <li><a href="#" data-target="faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <button id="toggleDarkMode">Modo Escuro</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero" class="page-section">
+  <div class="hero-container">
+    <h2>Bem-vindo à Barbearia Top</h2>
+    <p>O melhor corte, barba e estilo em um só lugar!</p>
+    <a href="#" class="btn" data-target="booking">Agende Agora</a>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="services" class="page-section hidden">
+  <h2>Nossos Serviços</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <h3>Corte de cabelo</h3>
+      <p>R$30,00 - Corte moderno e profissional.</p>
+    </div>
+    <div class="service-card">
+      <h3>Barba</h3>
+      <p>R$30,00 - Barba perfeita e alinhada.</p>
+    </div>
+    <div class="service-card">
+      <h3>Corte + Barba</h3>
+      <p>R$45,00 - Combo completo para você.</p>
+    </div>
+    <div class="service-card">
+      <h3>Sobrancelha</h3>
+      <p>R$5,00 - Aparar e modelar sobrancelha.</p>
+    </div>
+    <div class="service-card">
+      <h3>Corte infantil</h3>
+      <p>R$25,00 - Corte divertido para crianças.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPE -->
+<section id="team" class="page-section hidden">
+  <h2>Equipe</h2>
+  <div class="team-grid">
+    <div class="team-card">
+      <img src="images/kauan.jpg" alt="Kauan">
+      <h3>Kauan</h3>
+      <p>Especialista em cortes e barba premium (+R$5).</p>
+    </div>
+    <div class="team-card">
+      <img src="images/matheus.jpg" alt="Matheus">
+      <h3>Matheus</h3>
+      <p>Profissional dedicado sem acréscimo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIA -->
+<section id="gallery" class="page-section hidden">
+  <h2>Galeria</h2>
+  <div class="gallery-grid">
+    <img src="images/gallery1.jpg" alt="Corte Masculino">
+    <img src="images/gallery2.jpg" alt="Barba">
+    <img src="images/gallery3.jpg" alt="Corte Infantil">
+    <img src="images/gallery4.jpg" alt="Sobrancelha">
+  </div>
+</section>
+
+<!-- PROMOÇÕES -->
+<section id="promotions" class="page-section hidden">
+  <h2>Promoções</h2>
+  <div class="promo-grid">
+    <div class="promo-card">
+      <h3>Combo Corte + Barba</h3>
+      <p>R$45,00 apenas hoje!</p>
+    </div>
+    <div class="promo-card">
+      <h3>Sobrancelha + Barba</h3>
+      <p>R$30,00</p>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDAMENTO -->
+<section id="booking" class="page-section hidden">
+  <h2>Agende seu horário</h2>
+  <div id="calendar" class="calendar"></div>
+  <form id="booking-form">
+    <div class="form-row">
+      <label for="name">Nome completo:</label>
+      <input type="text" id="name" name="name" required minlength="3">
+      <span id="error-name" class="error-message"></span>
+    </div>
+
+    <div class="form-row">
+      <label for="service">Serviço:</label>
+      <select id="service" name="service" required>
+        <option value="">-- Selecione --</option>
+        <option value="corte-cabelo">Corte de cabelo</option>
+        <option value="barba">Barba</option>
+        <option value="corte-barba">Corte + Barba</option>
+        <option value="sobrancelha">Sobrancelha</option>
+        <option value="corte-infantil">Corte infantil</option>
+      </select>
+    </div>
+
+    <div class="form-row checkbox-row">
+      <input type="checkbox" id="eyebrows" name="eyebrows">
+      <label for="eyebrows">Adicionar sobrancelha (R$5)</label>
+    </div>
+
+    <div class="form-row">
+      <label for="barber">Barbeiro:</label>
+      <select id="barber" name="barber" required>
+        <option value="">-- Selecione --</option>
+        <option value="kauan">Kauan (+R$5)</option>
+        <option value="matheus">Matheus</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label for="time">Horário:</label>
+      <select id="time" name="time" disabled required>
+        <option value="">Selecione um dia no calendário</option>
+      </select>
+      <span id="error-time" class="error-message"></span>
+    </div>
+
+    <p id="priceDisplay" class="price-display">Preço Total: R$0,00</p>
+
+    <div class="form-row buttons-row">
+      <button type="submit" class="btn primary">Confirmar Agendamento</button>
+      <button type="button" id="clearForm" class="btn">Limpar</button>
+    </div>
+  </form>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="page-section hidden">
+  <h2>Perguntas Frequentes</h2>
+  <div class="faq-item">
+    <h3>Qual o horário de funcionamento?</h3>
+    <p>Segunda a Sexta, das 09:00 às 18:00.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Como agendar?</h3>
+    <p>Escolha seu serviço, data, horário e profissional no formulário de agendamento.</p>
+  </div>
+</section>
+
+<!-- CONFIRMAÇÃO -->
+<section id="confirmation" class="page-section hidden">
+  <h2>Confirmação de Agendamento</h2>
+  <div class="confirm-card">
+    <p id="confirmMessage"></p>
+    <ul id="confirmDetails"></ul>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Barbearia Top. Todos os direitos reservados.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
